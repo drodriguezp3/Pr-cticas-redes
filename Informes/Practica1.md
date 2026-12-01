@@ -21,22 +21,22 @@ Creación y verificación de una red de área local (LAN) básica con dos equipo
 1. Se añadieron al espacio de trabajo dos equipos finales (`PC0` y `PC1`) y un conmutador (`Switch0`).
 2. Se interconectaron ambos equipos al switch mediante cable de cobre directo (*Copper Straight-Through*) en los puertos `Fa0/1` y `Fa0/2`, respectivamente, al tratarse de dispositivos de distintas capas del modelo OSI.
 
-![Topología pequeña LAN](Capturas/topo_lan.png)
+![Topología pequeña LAN](../Capturas/topo_lan.png)
 
 ### 3.2. Configuración de direcciones IPv4 estáticas
 Se configuró manualmente el direccionamiento IPv4 estático y la máscara de subred correspondiente en ambos equipos dentro de la red `192.168.1.0/24`. No se definió *Default Gateway* al tratarse de una comunicación exclusivamente local dentro de la misma subred.
 
-![Configuración de dirección IP estática para PC0](Capturas/config_ip_static_subnet_mask.png )
+![Configuración de dirección IP estática para PC0](../Capturas/config_ip_static_subnet_mask.png )
 
 ### 3.3. Prueba de conectividad (Ping) e inspección de la tabla ARP
 Desde la terminal de `PC0`, se verificó la conectividad de capa de red hacia `PC1` mediante el envío de paquetes ICMP y se consultó la resolución de direcciones físicas almacenada en caché.
 
-![Resultado ping PC0 a PC1 y tabla ARP](Capturas/resultado_ping_pc0_pc1_arp.png)
+![Resultado ping PC0 a PC1 y tabla ARP](../Capturas/resultado_ping_pc0_pc1_arp.png)
 
 ### 3.4. Inspección de la tabla de direcciones MAC del Switch
 A través de la interfaz de línea de comandos (CLI) de `Switch0`, se comprobó el registro dinámico de las direcciones MAC de ambos equipos asociadas a sus respectivos puertos físicos.
 
-![Tabla direcciones MAC switch](Capturas/tabla_dir_mac_switch.png)
+![Tabla direcciones MAC switch](../Capturas/tabla_dir_mac_switch.png)
 
 ---
 

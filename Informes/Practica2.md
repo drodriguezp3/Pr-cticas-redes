@@ -29,14 +29,14 @@ Ampliación de una red de área local (LAN) mediante la conexión de seis equipo
 ### 3.2. Pruebas de conectividad ICMP entre los nuevos hosts
 Desde la línea de comandos de `PC0`, se lanzaron peticiones `ping` hacia `PC2`, `PC3`, `PC4` y `PC5`, confirmando la comunicación exitosa (0% de pérdida de paquetes) en toda la red local.
 
-![Resultados ping PC0-PC2 y PC0-PC3](Capturas/resultados_ping1.png)
+![Resultados ping PC0-PC2 y PC0-PC3](../Capturas/resultados_ping1.png)
 
-![Resultados ping PC0-PC4 y PC0-PC5](Capturas/resultados_ping_2.png)
+![Resultados ping PC0-PC4 y PC0-PC5](../Capturas/resultados_ping_2.png)
 
 ### 3.3. Verificación de la tabla de direcciones MAC ampliada
 Tras generar tráfico entre todos los equipos, se accedió a la CLI de `Switch0` para verificar que el conmutador había aprendido y mapeado dinámicamente las seis direcciones MAC físicas asociadas a los puertos `Fa0/1` hasta `Fa0/6`.
 
-![Tabla direcciones MAC del switch](Capturas/tabla_dir_mac_2.png)
+![Tabla direcciones MAC del switch](../Capturas/tabla_dir_mac_2.png)
 
 ### 3.4. Análisis de captura de paquetes (Modo Simulación)
 Se activó el modo **Simulation** filtrando únicamente los protocolos **ARP** e **ICMP**, y se envió una unidad de datos de protocolo simple (*Simple PDU*) desde `PC0` hacia `PC5`. El flujo observado fue el siguiente:
@@ -45,7 +45,7 @@ Se activó el modo **Simulation** filtrando únicamente los protocolos **ARP** e
 2. **Respuesta ARP (*Unicast*):** `PC1`, `PC2`, `PC3` y `PC4` descartan el paquete al no coincidir la IP destino. `PC5` reconoce su dirección IP y devuelve una respuesta ARP con su dirección MAC hacia `Switch0`, el cual aprende el puerto `Fa0/6` y reenvía la respuesta únicamente a `PC0`.
 3. **Tráfico ICMP (*Unicast*):** Una vez conocida la MAC destino, `PC0` envía la solicitud de eco ICMP. `Switch0` consulta su tabla CAM y conmuta la trama directamente al puerto `Fa0/6` sin saturar al resto de equipos. Finalmente, `PC5` responde con el eco ICMP siguiendo la ruta inversa hacia `PC0`.
 
-![Flujo de paquetes ARP e ICMP en modo simulación](Capturas/flujo_paquetes.png)
+![Flujo de paquetes ARP e ICMP en modo simulación](../Capturas/flujo_paquetes.png)
 
 ---
 
